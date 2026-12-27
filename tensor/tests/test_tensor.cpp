@@ -1,12 +1,24 @@
 #include <flux/tensor.hpp>
 #include <cassert>
+#include <sstream>
 
 int main() {
-    const flux::Tensor matrix({2, 3});
+    flux::Tensor matrix({2, 3});
     assert(matrix.shape().dims() == std::vector<std::size_t>({2, 3}));
     for (std::size_t row = 0; row < 2; ++row) {
         for (std::size_t col = 0; col < 3; ++col) {
             assert(matrix.get({row, col}) == 0.0f);
         }
     }
+
+    matrix.set({0, 2}, 1.5f);
+    matrix.set({1, 0}, -2);
+    std::ostringstream output;
+    output << matrix << '\n' << flux::Tensor({3});
+    assert(output.str() == "[[0, 0, 1.5],\n [-2, 0, 0]]\nTensor(rank=1)");
+
+    std::ostringstream failed;
+    failed.setstate(std::ios::failbit);
+    failed << matrix;
+    assert(failed.fail() && failed.str().empty());
 }

@@ -3,6 +3,7 @@
 #include <flux/shape.hpp>
 #include <cstddef>
 #include <initializer_list>
+#include <iosfwd>
 #include <vector>
 
 namespace flux {
@@ -41,4 +42,6 @@ namespace flux {
             std::vector<float> _data;
 
     };
+
+    std::ostream& operator<<(std::ostream& os, Tensor const& tensor);
 }

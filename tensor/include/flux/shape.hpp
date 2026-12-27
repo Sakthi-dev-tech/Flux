@@ -4,7 +4,7 @@
 #include <initializer_list>
 #include <vector>
 
-namespace tensor {
+namespace flux {
     class Shape {
         public:
             Shape(std::initializer_list<std::size_t> dims);

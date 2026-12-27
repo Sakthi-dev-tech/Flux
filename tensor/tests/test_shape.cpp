@@ -1,4 +1,4 @@
-#include <tensor/shape.hpp>
+#include <flux/shape.hpp>
 
 int main() {
     // TODO: Add shape tests.

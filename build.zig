@@ -8,7 +8,7 @@ pub fn build(b: *std.Build) void {
     };
     const flags = &.{"-std=c++20"};
     const lib = b.addLibrary(.{
-        .name = "tensor",
+        .name = "flux",
         .linkage = .static,
         .root_module = b.createModule(options),
     });

@@ -1,8 +1,8 @@
 #include <limits>
 #include <stdexcept>
-#include <tensor/shape.hpp>
+#include <flux/shape.hpp>
 
-namespace tensor {
+namespace flux {
     Shape::Shape(std::initializer_list<std::size_t> dims)
         : _dims(dims) {
             constexpr auto max = std::numeric_limits<std::size_t>::max();

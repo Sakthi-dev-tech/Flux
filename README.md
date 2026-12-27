@@ -1,4 +1,4 @@
-# AI Inference Engine
+# Flux AI Inference Engine
 
 A C++20 project for running trained neural networks, starting with the tensor library that holds model inputs, weights, and outputs. The first inference goal is to run a small CPU classifier and compare its predictions with a known reference.
 

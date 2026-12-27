@@ -1,11 +1,11 @@
 #pragma once
 
-#include <tensor/shape.hpp>
+#include <flux/shape.hpp>
 #include <cstddef>
 #include <initializer_list>
 #include <vector>
 
-namespace tensor {
+namespace flux {
     class Tensor {
         public:
             // Constructors

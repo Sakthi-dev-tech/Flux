@@ -1,9 +1,9 @@
 #include <cassert>
 #include <stdexcept>
-#include <tensor/tensor.hpp>
+#include <flux/tensor.hpp>
 #include <utility>
 
-namespace tensor {
+namespace flux {
     Tensor::Tensor(Shape shape, std::vector<float> data)
         : _shape(std::move(shape)), _data(std::move(data)) {
             if (_shape.numel() != _data.size()) {

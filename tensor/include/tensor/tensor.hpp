@@ -1,6 +1,6 @@
 #pragma once
 
-#include "shape.hpp"
+#include <tensor/shape.hpp>
 #include <cstddef>
 #include <initializer_list>
 #include <vector>
@@ -18,9 +18,6 @@ namespace tensor {
 
             // Element Access
             float at(std::initializer_list<std::size_t> index) const;
-
-            // Morph Functions
-            void reshape(Shape shape) noexcept;
 
         private:
             Shape _shape;

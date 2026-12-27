@@ -11,12 +11,12 @@ namespace flux {
             }
         }
 
-    float Tensor::at(std::initializer_list<std::size_t> index) const {
+    float Tensor::get(std::initializer_list<std::size_t> index) const {
         return _data[offset(index)];
     }
 
-    float& Tensor::at(std::initializer_list<std::size_t> index) {
-        return _data[offset(index)];
+    void Tensor::set(std::initializer_list<std::size_t> index, float value) {
+        _data[offset(index)] = value;
     }
 
     std::size_t Tensor::offset(std::initializer_list<std::size_t> index) const {
@@ -44,7 +44,7 @@ namespace flux {
         return _shape.rank();       
     };
 
-    const std::size_t Tensor::numel() noexcept {
+    const std::size_t Tensor::numel() const noexcept {
         return _shape.numel();
     };
 }

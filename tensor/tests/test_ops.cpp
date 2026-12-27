@@ -7,16 +7,16 @@ int main() {
     flux::Tensor a({2, 3});
     flux::Tensor b({3, 2});
     for (std::size_t i = 0; i < 6; ++i) {
-        a.at({i / 3, i % 3}) = i + 1;
-        b.at({i / 2, i % 2}) = i + 7;
+        a.set({i / 3, i % 3}, i + 1);
+        b.set({i / 2, i % 2}, i + 7);
     }
 
     const auto product = ops.matmul(a, b);
     assert(product.shape().dims() == std::vector<std::size_t>({2, 2}));
-    assert(product.at({0, 0}) == 58);
-    assert(product.at({0, 1}) == 64);
-    assert(product.at({1, 0}) == 139);
-    assert(product.at({1, 1}) == 154);
+    assert(product.get({0, 0}) == 58);
+    assert(product.get({0, 1}) == 64);
+    assert(product.get({1, 0}) == 139);
+    assert(product.get({1, 1}) == 154);
 
     auto expect_invalid = [&](const flux::Tensor& lhs, const flux::Tensor& rhs) {
         try {

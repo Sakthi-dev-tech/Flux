@@ -8,19 +8,32 @@
 namespace flux {
     class Tensor {
         public:
-            // Constructors
             Tensor(Shape shape);
 
-            // Metadata
+            /*
+             * Get the Shape object associated with the Tensor
+             */
             Shape const& shape() const noexcept;
+
+            /*
+             * Get the rank of the Tensor
+             */
             std::size_t rank() const noexcept;
-            const std::size_t numel() noexcept;
 
-            // Element Access
-            float at(std::initializer_list<std::size_t> index) const;
+            /*
+             * Get number of values in the Tensor
+             */
+            const std::size_t numel() const noexcept;
 
-            // Element Manipulation
-            float& at(std::initializer_list<std::size_t> index);
+            /*
+             * Get Tensor's value at the given index
+             */
+            float get(std::initializer_list<std::size_t> index) const;
+
+            /*
+             * Set Tensor's value at the given index
+             */
+            void set(std::initializer_list<std::size_t> index, float value);
 
         private:
             std::size_t offset(std::initializer_list<std::size_t> index) const;

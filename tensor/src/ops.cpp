@@ -30,10 +30,10 @@ namespace flux {
                 float sum = 0.0f;
 
                 for (std::size_t k = 0; k < K; k++) {
-                    sum += src1.at({i, k}) * src2.at({k, j});
+                    sum += src1.get({i, k}) * src2.get({k, j});
                 }
 
-                dest.at({i, j}) = sum;
+                dest.set({i, j}, sum);
             }
         }
 

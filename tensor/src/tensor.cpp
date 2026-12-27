@@ -4,12 +4,37 @@
 #include <utility>
 
 namespace flux {
-    Tensor::Tensor(Shape shape, std::vector<float> data)
-        : _shape(std::move(shape)), _data(std::move(data)) {
+    Tensor::Tensor(Shape shape)
+        : _shape(std::move(shape)), _data(_shape.numel(), 0.0f) {
             if (_shape.numel() != _data.size()) {
                 throw std::invalid_argument("Tensor data size mismatch");
             }
         }
+
+    float Tensor::at(std::initializer_list<std::size_t> index) const {
+        return _data[offset(index)];
+    }
+
+    float& Tensor::at(std::initializer_list<std::size_t> index) {
+        return _data[offset(index)];
+    }
+
+    std::size_t Tensor::offset(std::initializer_list<std::size_t> index) const {
+        if (index.size() != rank()) {
+            throw std::invalid_argument("Expected one index per dimension");
+        }
+
+        std::size_t offset = 0;
+        auto dim = _shape.dims().begin();
+        for (auto i : index) {
+            if (i >= *dim) {
+                throw std::out_of_range("Tensor index out of bounds");
+            }
+            offset = offset * *dim + i;
+            ++dim;
+        }
+        return offset;
+    }
 
     const Shape& Tensor::shape() const noexcept {
         return _shape;

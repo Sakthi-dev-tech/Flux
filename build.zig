@@ -14,14 +14,14 @@ pub fn build(b: *std.Build) void {
     });
     lib.root_module.addIncludePath(b.path("tensor/include"));
     lib.root_module.addCSourceFiles(.{
-        .files = &.{ "tensor/src/shape.cpp", "tensor/src/tensor.cpp" },
+        .files = &.{ "tensor/src/shape.cpp", "tensor/src/tensor.cpp", "tensor/src/ops.cpp" },
         .flags = flags,
     });
     b.installArtifact(lib);
 
     const run = b.step("run", "Run the example");
     const tests = b.step("test", "Run tensor tests");
-    inline for (.{ "example", "test_shape", "test_tensor" }) |name| {
+    inline for (.{ "example", "test_shape", "test_tensor", "test_ops" }) |name| {
         const example = comptime std.mem.eql(u8, name, "example");
         const source = if (example) "examples/main.cpp" else "tensor/tests/" ++ name ++ ".cpp";
         const exe = b.addExecutable(.{ .name = name, .root_module = b.createModule(options) });

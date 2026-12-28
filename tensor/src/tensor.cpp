@@ -19,7 +19,7 @@ namespace flux {
         _data[offset(index)] = value;
     }
 
-    std::vector<float>& data() {
+    std::vector<float>& get_data() {
         return _data;
     };
 

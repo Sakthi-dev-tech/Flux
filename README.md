@@ -4,12 +4,13 @@ A C++20 project for running trained neural networks, starting with the tensor li
 
 ## Current status
 
-The project is at the tensor stage. It does **not** load or run models yet.
+The project is at the tensor and CPU operations stage. It does **not** load or run models yet.
 
-- [`Shape`](tensor/include/tensor/shape.hpp) stores the dimensions of a tensor.
-- [`Tensor`](tensor/include/tensor/tensor.hpp) pairs a shape with a flat vector of `float` values and exposes the shape through `shape()`.
+- [`Shape`](tensor/include/flux/shape.hpp) stores the dimensions of a tensor.
+- [`Tensor`](tensor/include/flux/tensor.hpp) pairs a shape with a flat vector of `float` values, zero-initialized. It exposes the shape through `shape()` and bounds-checked element access through `get()` and `set()`.
+- [`Ops::matmul`](tensor/include/flux/ops.hpp) multiplies two rank-2 tensors. It is not batched and throws `std::invalid_argument` for non-matrix or incompatible inputs.
 
-The [example](examples/main.cpp) constructs a 2 × 2 matrix from four values and prints its dimensions. Tensor construction does not yet check that the number of values matches the shape.
+The [example](examples/main.cpp) constructs a 2 × 2 zero-filled tensor and prints its dimensions and contents.
 
 ## Build and run
 
@@ -25,16 +26,19 @@ Expected example output:
 
 ```text
 Tensor shape: 2 x 2
+Tensor: 
+[[0, 0],
+ [0, 0]]
 ```
 
-The [tensor test](tensor/tests/test_tensor.cpp) checks that a 2 × 3 tensor retains its dimensions. The [shape test](tensor/tests/test_shape.cpp) is still a placeholder.
+The [tensor test](tensor/tests/test_tensor.cpp) checks that a 2 × 3 tensor retains its dimensions. The [matmul test](tensor/tests/test_ops.cpp) checks a 2 × 3 by 3 × 2 product against hand-calculated values and rejects invalid inputs. The [shape test](tensor/tests/test_shape.cpp) is still a placeholder.
 
 ## Proposed roadmap
 
 | Milestone | What to build | How to verify it |
 | --- | --- | --- |
-| 1. Tensor indexing | Validate element counts and add bounds-checked access by index. | Read individual matrix elements and reject invalid shapes or indices. |
-| 2. CPU operations | Implement matrix multiplication, bias addition, and ReLU. | Compare each operation with hand-calculated examples and test incompatible dimensions. |
+| 1. Tensor indexing | Done: bounds-checked and rank-checked `get` and `set`. | Read individual matrix elements and reject invalid shapes or indices. |
+| 2. CPU operations | Done: matrix multiplication. Remaining: bias addition and ReLU. | Compare each operation with hand-calculated examples and test incompatible dimensions. |
 | 3. First prediction | Connect two dense layers with ReLU using fixed weights. | Compare the output scores and predicted class with a reference calculation. |
 | 4. Load trained weights | Read weights and biases from a file and validate their dimensions. | Reproduce the reference prediction without recompiling the model parameters. |
 | 5. Measure performance | Benchmark CPU inference and optimize the slowest operations first. | Compare latency before and after each change while checking numerical accuracy. |

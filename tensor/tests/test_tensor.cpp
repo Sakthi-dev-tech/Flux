@@ -15,7 +15,7 @@ int main() {
     matrix.set({1, 0}, -2);
     std::ostringstream output;
     output << matrix << '\n' << flux::Tensor({3});
-    assert(output.str() == "[[0, 0, 1.5],\n [-2, 0, 0]]\nTensor(rank=1)");
+    assert(output.str() == "\n[[0, 0, 1.5],\n [-2, 0, 0]]\nTensor(rank=1)");
 
     std::ostringstream failed;
     failed.setstate(std::ios::failbit);

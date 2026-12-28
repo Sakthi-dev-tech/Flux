@@ -19,6 +19,10 @@ namespace flux {
         _data[offset(index)] = value;
     }
 
+    std::vector<float>& data() {
+        return _data;
+    };
+
     std::size_t Tensor::offset(std::initializer_list<std::size_t> index) const {
         if (index.size() != rank()) {
             throw std::invalid_argument("Expected one index per dimension");
@@ -30,7 +34,8 @@ namespace flux {
             if (i >= *dim) {
                 throw std::out_of_range("Tensor index out of bounds");
             }
-            offset = offset * *dim + i;
+            auto dim_value = *dim;
+            offset = offset * dim_value + i;
             ++dim;
         }
         return offset;

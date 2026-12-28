@@ -28,13 +28,22 @@ namespace flux {
 
             /*
              * Get Tensor's value at the given index
+             *
+             * Throws the error thrown by offset
              */
             float get(std::initializer_list<std::size_t> index) const;
 
             /*
              * Set Tensor's value at the given index
+             *
+             * Throws the error thrown by offset
              */
             void set(std::initializer_list<std::size_t> index, float value);
+
+            /*
+             * Gets a reference to the stored data as an array
+             */
+            std::vector<float>& data();
 
         private:
             std::size_t offset(std::initializer_list<std::size_t> index) const;

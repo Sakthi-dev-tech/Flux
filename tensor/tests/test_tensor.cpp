@@ -17,6 +17,12 @@ int main() {
     output << matrix << '\n' << flux::Tensor({3});
     assert(output.str() == "\n[[0, 0, 1.5],\n [-2, 0, 0]]\nTensor(rank=1)");
 
+    assert(matrix.numel() == 6);
+    auto& data = matrix.get_data();
+    assert(data.size() == matrix.numel());
+    data.back() = 42.0f;
+    assert(matrix.get({1, 2}) == 42.0f);
+
     std::ostringstream failed;
     failed.setstate(std::ios::failbit);
     failed << matrix;

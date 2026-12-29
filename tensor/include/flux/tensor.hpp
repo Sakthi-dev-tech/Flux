@@ -24,7 +24,7 @@ namespace flux {
             /*
              * Get number of values in the Tensor
              */
-            const std::size_t numel() const noexcept;
+            std::size_t numel() const noexcept;
 
             /*
              * Get Tensor's value at the given index

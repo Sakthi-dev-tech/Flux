@@ -1,9 +1,6 @@
-#include <cassert>
-#include <cstddef>
 #include <flux/ops.hpp>
 #include <flux/shape.hpp>
 #include <flux/tensor.hpp>
-#include <initializer_list>
 #include <stdexcept>
 
 namespace flux {

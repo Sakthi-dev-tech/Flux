@@ -1,7 +1,5 @@
 #include <ostream>
-#include <stdexcept>
 #include <flux/tensor.hpp>
-#include <utility>
 
 namespace flux {
     Tensor::Tensor(Shape shape)

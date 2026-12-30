@@ -1,0 +1,18 @@
+# Set variables
+build_dir:= "build"
+
+# List all available recipes (runs when you type `just` with no arguments)
+default:
+    @just --list
+
+# Compile the project
+build:
+    meson compile -C {{build_dir}}
+
+# Run tests (depends on `build`, so `build` runs first)
+test: build
+    meson test -C {{build_dir}}
+
+# Recipe with a parameter and a default value
+run target="Flux":
+    ./{{build_dir}}/{{target}}

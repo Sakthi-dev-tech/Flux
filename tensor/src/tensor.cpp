@@ -16,8 +16,8 @@ namespace flux {
     void Tensor::set(std::initializer_list<std::size_t> index, float value) {
         _data[offset(index)] = value;
     }
-
-    std::vector<float>& Tensor::get_data() {
+    
+    const std::vector<float>& Tensor::get_data() const noexcept {
         return _data;
     }
 

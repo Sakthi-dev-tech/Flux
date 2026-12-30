@@ -41,9 +41,9 @@ namespace flux {
             void set(std::initializer_list<std::size_t> index, float value);
 
             /*
-             * Gets a reference to the stored data as an array
+             * Returns a read-only reference to the underlying data
              */
-            std::vector<float>& get_data();
+            const std::vector<float>& get_data() const noexcept;
 
         private:
             std::size_t offset(std::initializer_list<std::size_t> index) const;

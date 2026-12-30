@@ -21,7 +21,7 @@ flux_dep = declare_dependency(
 )
 
 # Example
-executable('example',
+executable('Flux',
    'examples/main.cpp',
    dependencies: flux_dep,
 )

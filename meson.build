@@ -7,12 +7,16 @@ project('Flux', 'cpp',
 
 # Flux static library
 inc = include_directories('tensor/include')
-
-flux = static_library('flux',
+src = files(
    'tensor/src/shape.cpp',
    'tensor/src/tensor.cpp',
    'tensor/src/ops.cpp',
-   include_directories: inc,
+)
+
+flux = static_library(
+    'flux',
+    src,
+    include_directories: inc,
 )
 
 flux_dep = declare_dependency(

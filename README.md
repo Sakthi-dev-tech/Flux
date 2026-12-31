@@ -1,47 +1,65 @@
 # Flux AI Inference Engine
 
-A C++20 project for running trained neural networks, starting with the tensor library that holds model inputs, weights, and outputs. The first inference goal is to run a small CPU classifier and compare its predictions with a known reference.
+A personal C++20 project: build a small CPU inference stack while learning **how to write performant systems code**.
+
+## Goal
+
+The main outcome is not a production-grade inference product. It is to get comfortable with performance engineering in C++—memory layout, hot loops, benchmarking, cache-aware algorithms, threading, and (eventually) SIMD or BLAS—using neural-network kernels as realistic practice.
+
+Inference fits that purpose well: lots of regular numeric work, easy correctness checks against references and tests, and clear bottlenecks once you measure. Along the way the repo grows a tensor layer and enough ops to run a tiny classifier end-to-end.
+
+That end-to-end demo is a milestone, not the finish line. Competing with llama.cpp, supporting GGUF/ONNX, or building GPU stacks are not current goals unless they serve a specific learning exercise (for example, comparing a hand-written matmul to Accelerate).
 
 ## Current status
 
-The project is at the tensor and CPU operations stage. It does **not** load or run models yet.
+Tensor and CPU ops stage. Does **not** load trained models from files yet.
 
-- [`Shape`](tensor/include/flux/shape.hpp) stores the dimensions of a tensor.
-- [`Tensor`](tensor/include/flux/tensor.hpp) pairs a shape with a flat vector of `float` values, zero-initialized. It exposes the shape through `shape()` and bounds-checked element access through `get()` and `set()`.
-- [`Ops::matmul`](tensor/include/flux/ops.hpp) multiplies two rank-2 tensors. It is not batched and throws `std::invalid_argument` for non-matrix or incompatible inputs.
+- [`Shape`](tensor/include/flux/shape.hpp) — tensor dimensions.
+- [`Tensor`](tensor/include/flux/tensor.hpp) — shape plus flat `float` storage; bounds-checked `get`/`set`; `relu_()` in-place.
+- [`Ops`](tensor/include/flux/ops.hpp) — `matmul` (rank-2, non-batched), element-wise `sum` into a destination tensor.
 
-The [example](examples/main.cpp) constructs a 2 × 2 zero-filled tensor and prints its dimensions and contents.
+[`Ops::matmul`](tensor/src/ops.cpp) is a reference implementation (uses `get`/`set` in the inner loop). Speeding it up and adding benchmarks are deliberate next steps.
+
+The [example](examples/main.cpp) builds a small tensor and prints it.
 
 ## Build and run
 
-Zig builds the C++20 sources and links the C++ standard library. From the repository root, run:
+From the repository root (Meson + ninja; see [`meson.build`](meson.build)):
 
 ```sh
-zig build       # Build the static tensor library
-zig build run   # Run the matrix example
-zig build test  # Run the tensor and shape test targets
+meson setup build    # once
+just build           # or: meson compile -C build
+just test            # or: meson test -C build
+just run             # runs build/Flux
 ```
 
-Expected example output:
+Tests: [`test_tensor`](tensor/tests/test_tensor.cpp), [`test_ops`](tensor/tests/test_ops.cpp), [`test_shape`](tensor/tests/test_shape.cpp).
 
-```text
-Tensor shape: 2 x 2
-Tensor: 
-[[0, 0],
- [0, 0]]
-```
+## Roadmap
 
-The [tensor test](tensor/tests/test_tensor.cpp) checks that a 2 × 3 tensor retains its dimensions. The [matmul test](tensor/tests/test_ops.cpp) checks a 2 × 3 by 3 × 2 product against hand-calculated values and rejects invalid inputs. The [shape test](tensor/tests/test_shape.cpp) is still a placeholder.
+### Correctness
 
-## Proposed roadmap
-
-| Milestone | What to build | How to verify it |
+| Milestone | What to build | How to verify |
 | --- | --- | --- |
-| 1. Tensor indexing | Done: bounds-checked and rank-checked `get` and `set`. | Read individual matrix elements and reject invalid shapes or indices. |
-| 2. CPU operations | Done: matrix multiplication. Remaining: bias addition and ReLU. | Compare each operation with hand-calculated examples and test incompatible dimensions. |
-| 3. First prediction | Connect two dense layers with ReLU using fixed weights. | Compare the output scores and predicted class with a reference calculation. |
-| 4. Load trained weights | Read weights and biases from a file and validate their dimensions. | Reproduce the reference prediction without recompiling the model parameters. |
-| 5. Measure performance | Benchmark CPU inference and optimize the slowest operations first. | Compare latency before and after each change while checking numerical accuracy. |
+| 1. Tensor indexing | Done: bounds-checked `get` / `set`. | Invalid shapes and indices rejected. |
+| 2. CPU operations | `matmul`, `sum`, `relu_`. Remaining as needed: bias add, batched matmul. | Hand-calculated examples; incompatible dimensions throw. |
+| 3. First prediction | Two dense layers + ReLU with fixed weights. | Match reference logits and predicted class. |
+| 4. Load weights | Simple file format (dims + raw `float` blob). | Same prediction as milestone 3 without recompiling weights. |
+
+### Performance (learning arc)
+
+Rough order of study; keep tests passing and benchmark when changing hot paths.
+
+| Phase | Focus | Practice in Flux |
+| --- | --- | --- |
+| A. Measurement | Benchmark harness and baselines | Matmul at several matrix sizes |
+| B. Memory & API | Span-based inner loops; in-place / fused ops; pre-allocated outputs | Fast matmul; minimal extra allocations |
+| C. Cache blocking | Tiled matmul | Blocked vs naive on large matrices |
+| D. Parallelism | Parallel over rows, sensible grain size | Threaded matmul |
+| E. SIMD (optional) | Vectorized element-wise work; optional micro-kernel | ReLU / sum; maybe matmul inner loop |
+| F. BLAS (optional) | One library kernel (e.g. Accelerate / OpenBLAS) | Compare to your blocked implementation |
+
+Capstone: small MLP inference on the fast path, weights in one buffer, little allocation per forward pass.
 
 ## License
 

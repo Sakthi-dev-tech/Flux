@@ -1,5 +1,8 @@
+#include <algorithm>
+#include <cstdlib>
 #include <ostream>
 #include <flux/tensor.hpp>
+#include <vector>
 
 namespace flux {
     Tensor::Tensor(Shape shape)
@@ -7,6 +10,15 @@ namespace flux {
             if (_shape.numel() != _data.size()) {
                 throw std::invalid_argument("Tensor data size mismatch");
             }
+        }
+
+    Tensor::Tensor(Shape shape, std::vector<float>data)
+        : _shape(std::move(shape)) {
+            if (_shape.numel() != data.size()) {
+                throw std::invalid_argument("Data does not match provided shape's dimensions");
+            }
+
+            _data = std::move(data);
         }
 
     float Tensor::get(std::initializer_list<std::size_t> index) const {
@@ -17,7 +29,7 @@ namespace flux {
         _data[offset(index)] = value;
     }
     
-    const std::vector<float>& Tensor::get_data() const noexcept {
+    std::vector<float> const& Tensor::get_data() const noexcept {
         return _data;
     }
 
@@ -49,6 +61,12 @@ namespace flux {
 
     std::size_t Tensor::numel() const noexcept {
         return _shape.numel();
+    };
+
+    void Tensor::relu_() {
+        for (float& val: _data) {
+            val = std::max(0.0f, val);
+        }
     };
 
     std::ostream& operator<<(std::ostream& os, Tensor const& tensor) {

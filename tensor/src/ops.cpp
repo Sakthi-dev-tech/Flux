@@ -38,13 +38,4 @@ namespace flux {
 
         return dest;
     };
-
-    Tensor Ops::relu(Tensor const& src) {
-        Shape shape = src.shape();
-        auto dims = shape.dims();
-
-        Tensor result = Tensor(std::move(shape));
-
-        return result;
-    };
 }; // namespace flux

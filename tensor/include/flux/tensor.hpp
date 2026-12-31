@@ -10,6 +10,7 @@ namespace flux {
     class Tensor {
         public:
             Tensor(Shape shape);
+            Tensor(Shape shape, std::vector<float>data);
 
             /*
              * Get the Shape object associated with the Tensor
@@ -43,13 +44,28 @@ namespace flux {
             /*
              * Returns a read-only reference to the underlying data
              */
-            const std::vector<float>& get_data() const noexcept;
+            std::vector<float> const& get_data() const noexcept;
+
+            /*
+             * Performs a in-place ReLU operation
+             */
+            void relu_();
 
         private:
-            std::size_t offset(std::initializer_list<std::size_t> index) const;
+            /*
+             * Shape object associated with the Tensor
+             */
             Shape _shape;
+
+            /*
+             * The data stored by the Tensor
+             */
             std::vector<float> _data;
 
+            /*
+             * Offset of data for each dimension
+             */
+            std::size_t offset(std::initializer_list<std::size_t> index) const;
     };
 
     std::ostream& operator<<(std::ostream& os, Tensor const& tensor);

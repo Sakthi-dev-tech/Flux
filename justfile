@@ -1,5 +1,6 @@
 # Set variables
 build_dir:= "build"
+alias compile := build
 
 # List all available recipes (runs when you type `just` with no arguments)
 default:

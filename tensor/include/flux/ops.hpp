@@ -11,10 +11,5 @@ namespace flux {
              * NOTE: Does not support batched multiplication
              */
             Tensor matmul(Tensor const& src1, Tensor const& src2);
-
-            /**
-             * Computes the ReLU of given tensor and returns resulting Tensor
-             */
-            Tensor relu(Tensor const& src);
     };
 }

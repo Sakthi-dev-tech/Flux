@@ -1,7 +1,9 @@
+#include <cstddef>
 #include <flux/ops.hpp>
 #include <flux/shape.hpp>
 #include <flux/tensor.hpp>
 #include <stdexcept>
+#include <vector>
 
 namespace flux {
     Tensor Ops::matmul(Tensor const &src1, Tensor const &src2) {
@@ -37,5 +39,19 @@ namespace flux {
         }
 
         return dest;
+    };
+
+    void Ops::sum(Tensor& dest, Tensor const& src1, Tensor const& src2) {
+        if (dest.shape() != src1.shape() || src1.shape() != src2.shape()) {
+            throw std::invalid_argument("Tensor shapes do not match!");
+        }
+        
+        auto const& data1 = src1.get_data();
+        auto const& data2 = src2.get_data();
+        auto out = dest.get_data();
+
+        for (size_t i = 0; i < data1.size(); i++) {
+            out[i] = data1[i] + data2[i];
+        }
     };
 }; // namespace flux

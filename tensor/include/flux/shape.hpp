@@ -24,6 +24,8 @@ namespace flux {
              */
             std::size_t numel() const { return _numel; };
 
+            bool operator==(Shape const& other) const = default;
+
         private:
             std::vector<std::size_t> _dims;
             std::size_t _numel = 1;

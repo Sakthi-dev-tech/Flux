@@ -5,6 +5,7 @@
 #include <initializer_list>
 #include <iosfwd>
 #include <vector>
+#include <span>
 
 namespace flux {
     class Tensor {
@@ -44,7 +45,8 @@ namespace flux {
             /*
              * Returns a read-only reference to the underlying data
              */
-            std::vector<float> const& get_data() const noexcept;
+            std::span<const float> get_data() const noexcept;
+            std::span<float> get_data() noexcept;
 
             /*
              * Performs a in-place ReLU operation

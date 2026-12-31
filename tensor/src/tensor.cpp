@@ -29,9 +29,13 @@ namespace flux {
         _data[offset(index)] = value;
     }
     
-    std::vector<float> const& Tensor::get_data() const noexcept {
+    std::span<const float> Tensor::get_data() const noexcept {
         return _data;
     }
+    
+    std::span<float> Tensor::get_data() noexcept {
+        return _data;
+    };
 
     std::size_t Tensor::offset(std::initializer_list<std::size_t> index) const {
         if (index.size() != rank()) {

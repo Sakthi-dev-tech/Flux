@@ -14,6 +14,10 @@ build:
 test: build
     meson test -C {{build_dir}}
 
+# Run Meson benchmarks (matmul size sweep)
+bench: build
+    meson test -C {{build_dir}} --benchmark
+
 # Recipe with a parameter and a default value
 run target="Flux":
     ./{{build_dir}}/{{target}}

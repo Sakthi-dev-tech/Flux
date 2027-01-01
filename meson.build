@@ -39,3 +39,11 @@ foreach name : ['shape', 'tensor', 'ops']
 
    test(name, exe)
 endforeach
+
+# Benchmarks (run: meson test -C build --benchmark)
+bench_matmul = executable('bench_matmul',
+    'tensor/benchmarks/bench_matmul.cpp',
+    dependencies: flux_dep,
+)
+
+benchmark('matmul', bench_matmul, timeout: 600)

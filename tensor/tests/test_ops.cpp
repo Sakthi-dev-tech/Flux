@@ -41,6 +41,13 @@ int main() {
     assert(sum.get({0, 0}) == 7);
     assert(sum.get({1, 2}) == 7);
 
+    Tensor relu_test({2, 3}, {1, 2, -3, 4, 5, -6});
+    auto relu_res = ops.relu(relu_test);
+    assert(relu_res.get_data()[0] == 1);
+    assert(relu_res.get_data()[2] == 0);
+    assert(relu_res.get_data()[3] == 4);
+    assert(relu_res.get_data()[5] == 0);
+
     try {
         Tensor fail = ops.sum(left, Tensor({3, 2}));
         assert(false && "Expected sum to reject mismatched shapes");

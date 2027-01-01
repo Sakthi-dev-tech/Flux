@@ -26,10 +26,6 @@ int main() {
     const auto& data = matrix.get_data();
     assert(data.size() == matrix.numel());
 
-    matrix.relu_();
-    assert(matrix.get({0, 2}) == 1.5);
-    assert(matrix.get({1, 0}) == 0);
-
     std::ostringstream failed;
     failed.setstate(std::ios::failbit);
     failed << matrix;
@@ -42,7 +38,7 @@ int main() {
     assert(rank4.get({0, 1, 2, 3}) == 7.0f);
 
     try {
-        Tensor({1, 2, 3, 4, 5});
+        Tensor _({1, 2, 3, 4, 5});
         assert(false && "Expected rank > 4 to be rejected");
     } catch (const std::invalid_argument&) {
     }
@@ -52,7 +48,7 @@ int main() {
     assert(filled.get({1, 1}) == 4.0f);
 
     try {
-        Tensor({2, 3}, {1.0f});
+        Tensor _({2, 3}, {1.0f});
         assert(false && "Expected data size mismatch to be rejected");
     } catch (const std::invalid_argument&) {
     }
@@ -70,7 +66,7 @@ int main() {
     }
 
     try {
-        Tensor({std::numeric_limits<std::size_t>::max(), 2});
+        Tensor _({std::numeric_limits<std::size_t>::max(), 2});
         assert(false && "Expected shape overflow to be rejected");
     } catch (const std::overflow_error&) {
     }

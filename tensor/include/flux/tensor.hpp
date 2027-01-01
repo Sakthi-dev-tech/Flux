@@ -1,6 +1,5 @@
 #pragma once
 
-#include <flux/shape.hpp>
 #include <cstddef>
 #include <initializer_list>
 #include <iosfwd>
@@ -10,13 +9,13 @@
 namespace flux {
     class Tensor {
         public:
-            Tensor(Shape shape);
-            Tensor(Shape shape, std::vector<float>data);
+            Tensor(std::initializer_list<std::size_t> shape);
+            Tensor(std::initializer_list<std::size_t> shape, std::initializer_list<float> data);
 
             /*
-             * Get the Shape object associated with the Tensor
+             * Get the dimensions of the Tensor
              */
-            Shape const& shape() const noexcept;
+            std::vector<std::size_t> const& shape() const noexcept;
 
             /*
              * Get the rank of the Tensor
@@ -26,7 +25,7 @@ namespace flux {
             /*
              * Get number of values in the Tensor
              */
-            std::size_t numel() const noexcept;
+            std::size_t numel() const;
 
             /*
              * Get Tensor's value at the given index
@@ -55,9 +54,9 @@ namespace flux {
 
         private:
             /*
-             * Shape object associated with the Tensor
+             * Dimensions of the Tensor
              */
-            Shape _shape;
+            std::vector<std::size_t> _shape;
 
             /*
              * The data stored by the Tensor

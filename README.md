@@ -14,8 +14,7 @@ That end-to-end demo is a milestone, not the finish line. Competing with llama.c
 
 Tensor and CPU ops stage. Does **not** load trained models from files yet.
 
-- [`Shape`](tensor/include/flux/shape.hpp) — tensor dimensions.
-- [`Tensor`](tensor/include/flux/tensor.hpp) — shape plus flat `float` storage; bounds-checked `get`/`set`; `relu_()` in-place.
+- [`Tensor`](tensor/include/flux/tensor.hpp) — up to 4 dimensions plus flat `float` storage; bounds-checked `get`/`set`; `relu_()` in-place.
 - [`Ops`](tensor/include/flux/ops.hpp) — `matmul` (rank-2, non-batched), element-wise `sum` into a destination tensor.
 
 [`Ops::matmul`](tensor/src/ops.cpp) is a reference implementation (uses `get`/`set` in the inner loop). Speeding it up and adding benchmarks are deliberate next steps.
@@ -33,7 +32,7 @@ just test            # or: meson test -C build
 just run             # runs build/Flux
 ```
 
-Tests: [`test_tensor`](tensor/tests/test_tensor.cpp), [`test_ops`](tensor/tests/test_ops.cpp), [`test_shape`](tensor/tests/test_shape.cpp).
+Tests: [`test_tensor`](tensor/tests/test_tensor.cpp), [`test_ops`](tensor/tests/test_ops.cpp).
 
 ## Roadmap
 

@@ -8,7 +8,6 @@ project('Flux', 'cpp',
 # Flux static library
 inc = include_directories('tensor/include')
 src = files(
-   'tensor/src/shape.cpp',
    'tensor/src/tensor.cpp',
    'tensor/src/ops.cpp',
 )
@@ -31,7 +30,7 @@ executable('Flux',
 )
 
 # Tests
-foreach name : ['shape', 'tensor', 'ops']
+foreach name : ['tensor', 'ops']
    exe = executable('test_' + name,
        'tensor/tests/test_' + name + '.cpp',
        dependencies: flux_dep,

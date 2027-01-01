@@ -1,9 +1,7 @@
 #include <cstddef>
 #include <flux/ops.hpp>
-#include <flux/shape.hpp>
 #include <flux/tensor.hpp>
 #include <stdexcept>
-#include <vector>
 
 namespace flux {
     Tensor Ops::matmul(Tensor const &src1, Tensor const &src2) {
@@ -11,8 +9,8 @@ namespace flux {
             throw std::invalid_argument("Expected rank 2 tensors");
         }
 
-        auto const &dims1 = src1.shape().dims();
-        auto const &dims2 = src2.shape().dims();
+        auto const &dims1 = src1.shape();
+        auto const &dims2 = src2.shape();
 
         if (dims1[1] != dims2[0]) {
             throw std::invalid_argument("Incompatible tensor dimensions");

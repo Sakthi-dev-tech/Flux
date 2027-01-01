@@ -1,24 +1,21 @@
 #include <algorithm>
-#include <cstdlib>
+#include <limits>
 #include <ostream>
+#include <stdexcept>
 #include <flux/tensor.hpp>
 #include <vector>
 
 namespace flux {
-    Tensor::Tensor(Shape shape)
-        : _shape(std::move(shape)), _data(_shape.numel(), 0.0f) {
-            if (_shape.numel() != _data.size()) {
-                throw std::invalid_argument("Tensor data size mismatch");
-            }
-        }
+    Tensor::Tensor(std::initializer_list<std::size_t> shape)
+        : _shape(shape), _data(numel(), 0.0f) {}
 
-    Tensor::Tensor(Shape shape, std::vector<float>data)
-        : _shape(std::move(shape)) {
-            if (_shape.numel() != data.size()) {
+    Tensor::Tensor(std::initializer_list<std::size_t> shape, std::initializer_list<float> data)
+        : _shape(shape) {
+            if (numel() != data.size()) {
                 throw std::invalid_argument("Data does not match provided shape's dimensions");
             }
 
-            _data = std::move(data);
+            _data = data;
         }
 
     float Tensor::get(std::initializer_list<std::size_t> index) const {
@@ -43,7 +40,7 @@ namespace flux {
         }
 
         std::size_t offset = 0;
-        auto dim = _shape.dims().begin();
+        auto dim = _shape.begin();
         for (auto i : index) {
             if (i >= *dim) {
                 throw std::out_of_range("Tensor index out of bounds");
@@ -55,16 +52,28 @@ namespace flux {
         return offset;
     }
 
-    const Shape& Tensor::shape() const noexcept {
+    const std::vector<std::size_t>& Tensor::shape() const noexcept {
         return _shape;
     }
 
     std::size_t Tensor::rank() const noexcept {
-        return _shape.rank();       
+        return _shape.size();
     };
 
-    std::size_t Tensor::numel() const noexcept {
-        return _shape.numel();
+    std::size_t Tensor::numel() const {
+        if (_shape.size() > 4) {
+            throw std::invalid_argument("Shape cannot have more than 4 dimensions");
+        }
+
+        constexpr auto max = std::numeric_limits<std::size_t>::max();
+        std::size_t numel = 1;
+        for (auto dim : _shape) {
+            if (dim != 0 && numel > max / dim) {
+                throw std::overflow_error("Shape element count overflow!");
+            }
+            numel *= dim;
+        }
+        return numel;
     };
 
     void Tensor::relu_() {
@@ -78,7 +87,7 @@ namespace flux {
             return os << "Tensor(rank=" << tensor.rank() << ')';
         }
 
-        const auto& dims = tensor.shape().dims();
+        const auto& dims = tensor.shape();
         os << '\n' << '[';
         for (std::size_t row = 0; row < dims[0]; ++row) {
             if (row > 0) os << ",\n ";

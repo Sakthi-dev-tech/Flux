@@ -20,7 +20,7 @@ int main() {
     assert(output.str() == "\n[[0, 0, 1.5],\n [-2, 0, 0]]\nTensor(rank=1)");
 
     assert(matrix.numel() == 6);
-    auto& data = matrix.get_data();
+    const auto& data = matrix.get_data();
     assert(data.size() == matrix.numel());
 
     matrix.relu_();

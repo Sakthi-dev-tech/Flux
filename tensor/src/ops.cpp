@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cstddef>
 #include <flux/ops.hpp>
 #include <flux/tensor.hpp>
@@ -57,5 +58,16 @@ namespace flux {
         }
 
         return Tensor{shape, dst_data};
+    };
+
+    Tensor Ops::relu(Tensor const& src) {
+        auto const& data = src.get_data();
+        std::vector<float> dst_data(data.size());
+
+        for (std::size_t i = 0; i < data.size(); i++) {
+            dst_data[i] = std::max(0.0f, data[i]);
+        }
+
+        return Tensor{src.shape(), dst_data};
     };
 }; // namespace flux

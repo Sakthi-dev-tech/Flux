@@ -14,8 +14,8 @@ That end-to-end demo is a milestone, not the finish line. Competing with llama.c
 
 Tensor and CPU ops stage. Does **not** load trained models from files yet.
 
-- [`Tensor`](tensor/include/flux/tensor.hpp) — up to 4 dimensions plus flat `float` storage; bounds-checked `get`/`set`; `relu_()` in-place.
-- [`Ops`](tensor/include/flux/ops.hpp) — `matmul` (rank-2, non-batched), element-wise `sum` into a destination tensor.
+- [`Tensor`](tensor/include/flux/tensor.hpp) — up to 4 dimensions plus flat `float` storage; bounds-checked `get`/`set`.
+- [`Ops`](tensor/include/flux/ops.hpp) — `matmul` (rank-2, non-batched), element-wise `sum`, and `relu`. Each returns a new tensor.
 
 [`Ops::matmul`](tensor/src/ops.cpp) is a reference implementation (uses `get`/`set` in the inner loop). Speeding it up and adding benchmarks are deliberate next steps.
 
@@ -41,7 +41,7 @@ Tests: [`test_tensor`](tensor/tests/test_tensor.cpp), [`test_ops`](tensor/tests/
 | Milestone | What to build | How to verify |
 | --- | --- | --- |
 | 1. Tensor indexing | Done: bounds-checked `get` / `set`. | Invalid shapes and indices rejected. |
-| 2. CPU operations | `matmul`, `sum`, `relu_`. Remaining as needed: bias add, batched matmul. | Hand-calculated examples; incompatible dimensions throw. |
+| 2. CPU operations | `matmul`, `sum`, `relu`. Remaining as needed: bias add, batched matmul. | Hand-calculated examples; incompatible dimensions throw. |
 | 3. First prediction | Two dense layers + ReLU with fixed weights. | Match reference logits and predicted class. |
 | 4. Load weights | Simple file format (dims + raw `float` blob). | Same prediction as milestone 3 without recompiling weights. |
 

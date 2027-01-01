@@ -50,11 +50,6 @@ namespace flux {
              */
             std::span<const float> get_data() const noexcept;
 
-            /*
-             * Performs a in-place ReLU operation
-             */
-            void relu_();
-
         private:
             /*
              * Dimensions of the Tensor

@@ -16,5 +16,10 @@ namespace flux {
              * Update the tensor values of destination with the sum of the two provided tensors
              */
             Tensor sum(Tensor const& src1, Tensor const& src2);
+
+            /*
+             * Performs ReLU operation on tensor and return a new tensor
+             */
+            Tensor relu(Tensor const& src);
     };
 }

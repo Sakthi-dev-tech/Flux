@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <limits>
 #include <ostream>
 #include <stdexcept>
@@ -79,12 +78,6 @@ namespace flux {
             numel *= dim;
         }
         return numel;
-    };
-
-    void Tensor::relu_() {
-        for (float& val: _data) {
-            val = std::max(0.0f, val);
-        }
     };
 
     std::ostream& operator<<(std::ostream& os, Tensor const& tensor) {

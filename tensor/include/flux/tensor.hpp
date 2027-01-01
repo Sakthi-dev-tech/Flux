@@ -9,6 +9,9 @@
 namespace flux {
     class Tensor {
         public:
+            /*
+             * Constructors to initiate a tensor
+             */
             Tensor(std::initializer_list<std::size_t> shape);
             Tensor(std::initializer_list<std::size_t> shape, std::initializer_list<float> data);
             Tensor(std::vector<std::size_t> shape, std::vector<float> data);

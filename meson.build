@@ -23,9 +23,8 @@ flux_dep = declare_dependency(
    include_directories: inc,
 )
 
-# Example
 executable('Flux',
-   'examples/main.cpp',
+   'inference/main.cpp',
    dependencies: flux_dep,
 )
 

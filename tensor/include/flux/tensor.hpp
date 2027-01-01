@@ -11,6 +11,7 @@ namespace flux {
         public:
             Tensor(std::initializer_list<std::size_t> shape);
             Tensor(std::initializer_list<std::size_t> shape, std::initializer_list<float> data);
+            Tensor(std::vector<std::size_t> shape, std::vector<float> data);
 
             /*
              * Get the dimensions of the Tensor
@@ -45,7 +46,6 @@ namespace flux {
              * Returns a read-only reference to the underlying data
              */
             std::span<const float> get_data() const noexcept;
-            std::span<float> get_data() noexcept;
 
             /*
              * Performs a in-place ReLU operation

@@ -18,6 +18,15 @@ namespace flux {
             _data = data;
         }
 
+    Tensor::Tensor(std::vector<std::size_t> shape, std::vector<float> data)
+        : _shape(shape) {
+            if (numel() != data.size()) {
+                throw std::invalid_argument("Data does not match provided shape's dimensions");
+            }
+
+            _data = data;
+        }
+
     float Tensor::get(std::initializer_list<std::size_t> index) const {
         return _data[offset(index)];
     }
@@ -30,10 +39,6 @@ namespace flux {
         return _data;
     }
     
-    std::span<float> Tensor::get_data() noexcept {
-        return _data;
-    };
-
     std::size_t Tensor::offset(std::initializer_list<std::size_t> index) const {
         if (index.size() != rank()) {
             throw std::invalid_argument("Expected one index per dimension");
